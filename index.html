@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetPick</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-grid"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <button class="brand" id="logoBtn">
+        <span class="brand-logo">M</span>
+        <span>
+          <strong>MeetPick</strong>
+          <small id="statusText">준비 완료</small>
+        </span>
+      </button>
+
+      <nav>
+        <button id="homeBtn">홈</button>
+        <button id="resetBtn">초기화</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen active">
+        <div class="hero-layout">
+          <article class="hero-copy">
+            <span class="badge">SCHEDULE MATCHER</span>
+            <h1>약속 시간<br />정리하기</h1>
+            <p>
+              약속 이름을 정하고, 사람마다 가능한 시간을 입력하면
+              겹치는 시간과 괜찮은 시간을 확인할 수 있습니다.
+            </p>
+
+            <div class="flow">
+              <div>
+                <strong>01</strong>
+                <span>방 만들기</span>
+              </div>
+              <div>
+                <strong>02</strong>
+                <span>시간 입력</span>
+              </div>
+              <div>
+                <strong>03</strong>
+                <span>결과 확인</span>
+              </div>
+            </div>
+
+            <section id="recentRooms" class="recent-box"></section>
+          </article>
+
+          <article class="card create-card">
+            <div class="icon-box">🗓️</div>
+
+            <h2>일정 조율 방 만들기</h2>
+            <p>약속 이름을 입력하고 시작하세요.</p>
+
+            <label for="roomTitle">약속 이름</label>
+            <input id="roomTitle" type="text" placeholder="예: 팀플 회의, 밴드 합주, 스터디" />
+
+            <button class="primary-btn" id="createRoomBtn">방 만들기</button>
+            <p id="homeMessage" class="form-message"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="roomScreen" class="screen">
+        <article class="card room-card">
+          <div>
+            <span class="badge">ROOM</span>
+            <h1 id="roomTitleText">약속 이름</h1>
+            <p id="createdAtText" class="muted">생성 시간</p>
+          </div>
+        </article>
+
+        <section class="step-grid">
+          <button class="card step-card" id="goAddBtn">
+            <span>01</span>
+            <h2>일정 등록</h2>
+            <p>이름과 가능한 시간을 입력합니다.</p>
+            <strong>등록하기 →</strong>
+          </button>
+
+          <button class="card step-card" id="goListBtn">
+            <span>02</span>
+            <h2>참여 현황</h2>
+            <p>등록된 사람과 일정을 확인합니다.</p>
+            <strong>확인하기 →</strong>
+          </button>
+
+          <button class="card step-card" id="goResultBtn">
+            <span>03</span>
+            <h2>결과 확인</h2>
+            <p>겹치는 날짜와 시간을 확인합니다.</p>
+            <strong>확인하기 →</strong>
+          </button>
+        </section>
+
+        <section class="stats">
+          <article class="card stat-card">
+            <strong id="peopleCount">0</strong>
+            <p>참여 인원</p>
+          </article>
+
+          <article class="card stat-card">
+            <strong id="timeCount">0</strong>
+            <p>등록된 시간</p>
+          </article>
+        </section>
+      </section>
+
+      <section id="addScreen" class="screen">
+        <article class="card form-card">
+          <button class="back-btn" id="backFromAdd">← 방으로 돌아가기</button>
+
+          <span class="badge">ADD</span>
+          <h1>일정 등록</h1>
+          <p id="addDescription" class="muted">가능한 날짜와 시간을 입력하세요.</p>
+
+          <label for="nameInput">이름</label>
+          <input id="nameInput" type="text" placeholder="예: 김강민" />
+
+          <label for="timeInput">가능한 일정</label>
+          <textarea
+            id="timeInput"
+            rows="6"
+            placeholder="예: 2026-05-15 13시 2026-05-15 14시 2026-05-16 15시"
+          ></textarea>
+
+          <div class="tip-box">
+            <strong>입력 예시</strong>
+            <code>2026-05-15 13시 2026-05-15 14시 2026-05-16 15시</code>
+            <p>날짜와 시간을 한 쌍으로 입력하면 됩니다.</p>
+          </div>
+
+          <button class="primary-btn" id="saveBtn">저장하기</button>
+          <p id="formMessage" class="form-message"></p>
+        </article>
+      </section>
+
+      <section id="listScreen" class="screen">
+        <div class="page-title">
+          <button class="back-btn" id="backFromList">← 방으로 돌아가기</button>
+          <span class="badge">LIST</span>
+          <h1>참여 현황</h1>
+          <p class="muted">등록된 사람과 일정을 확인합니다.</p>
+        </div>
+
+        <div id="peopleList" class="participant-grid"></div>
+      </section>
+
+      <section id="resultScreen" class="screen">
+        <article class="card result-card">
+          <button class="back-btn" id="backFromResult">← 방으로 돌아가기</button>
+
+          <span class="badge">RESULT</span>
+          <h1>일정 조율 결과</h1>
+          <p class="muted">입력한 일정을 바탕으로 가능한 시간을 확인합니다.</p>
+
+          <div id="resultBox"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>MeetPick · 일정 조율 웹페이지</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
